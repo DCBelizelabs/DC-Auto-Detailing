@@ -4,507 +4,139 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>DC Auto Detailing | Belize</title>
-
+<title>DC Auto Detailing | Belmopan, Belize - Mobile Car Wash</title>
 <style>
-:root {
-  --blue: #078df5;
-  --light-blue: #20a9ff;
-  --black: #03070d;
-  --white: #f8fbff;
-}
-
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  background: var(--black);
-  color: var(--white);
-  font-family: Arial, Helvetica, sans-serif;
-}
-
-/* HEADER */
-
-.site-header {
-  min-height: 90px;
-  padding: 8px 3%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  background: #02050b;
-}
-
-/* LOGO - FLUSH LEFT, NO BOX */
-
-.brand {
-  display: flex;
-  align-items: center;
-  margin-right: auto;
-  background: transparent;
-  border: none;
-  outline: none;
-  box-shadow: none;
-}
-
-.brand img {
-  width: 220px;
-  height: 100;
-  object-fit: contain;
-  object-position: left center;
-  background: transparent;
-  border: none;
-  outline: none;
-  box-shadow: none;
-}
-
-/* NAVIGATION */
-
-nav {
-  display: flex;
-  align-items: center;
-  gap: 25px;
-  font-size: 18px;
-  font-weight: bold;
-}
-
-nav a {
-  color: white;
-  text-decoration: none;
-}
-
-nav a:hover {
-  color: var(--light-blue);
-}
-
-.location {
-  color: var(--light-blue);
-}
-
-/* HERO SECTION */
-
-.hero {
-  min-height: 380px;
-  display: flex;
-  align-items: center;
-  padding: 45px 3%;
-
-  background:
-    linear-gradient(
-      90deg,
-      rgba(1,5,11,.98),
-      rgba(1,5,11,.65),
-      rgba(1,5,11,.05)
-    ),
-    url("car-wash.jpg") center/cover no-repeat;
-
-  border-bottom: 1px solid var(--blue);
-}
-
-.hero-content {
-  max-width: 620px;
-}
-
-h1 {
-  font-size: clamp(34px, 4vw, 54px);
-  line-height: 1.05;
-  font-weight: 900;
-}
-
-.tagline {
-  color: var(--light-blue);
-  font-size: 23px;
-  font-weight: bold;
-  margin: 10px 0 16px;
-}
-
-.book-button {
-  display: inline-block;
-  background: var(--blue);
-  color: white;
-  font-size: 30px;
-  font-weight: 900;
-  padding: 12px 58px;
-  border-radius: 13px;
-  text-decoration: none;
-  box-shadow: 0 0 20px #078df566;
-}
-
-.book-button:hover {
-  background: #0874dc;
-}
-
-.hero-note {
-  margin-top: 14px;
-  font-size: 15px;
-}
-
-/* GENERAL SECTIONS */
-
-.section {
-  width: 92%;
-  max-width: 1240px;
-  margin: auto;
-}
-
-.section-title {
-  color: var(--light-blue);
-  text-align: center;
-  font-size: 28px;
-  font-weight: 900;
-  margin: 18px 0;
-}
-
-/* PRICING */
-
-.pricing-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 16px 35px;
-}
-
-.price-card {
-  display: flex;
-  align-items: center;
-  gap: 22px;
-  padding: 20px;
-  min-height: 115px;
-
-  border: 1px solid var(--blue);
-  border-radius: 12px;
-
-  background: #06101d;
-
-  box-shadow:
-    inset 0 0 14px #078df544,
-    0 0 10px #078df555;
-}
-
-.price-icon {
-  color: var(--light-blue);
-  font-size: 40px;
-  width: 60px;
-  text-align: center;
-}
-
-.price-card h3 {
-  color: var(--light-blue);
-  font-size: 24px;
-}
-
-.price-card p {
-  color: #e3e9f0;
-  font-size: 22px;
-  margin-top: 3px;
-}
-
-.price-card strong {
-  color: white;
-}
-
-.monthly {
-  color: white !important;
-  font-size: 36px !important;
-  font-weight: 900;
-}
-
-.description {
-  color: white !important;
-  font-size: 16px !important;
-}
-
-/* WHY CHOOSE US */
-
-.why {
-  margin: 25px auto 15px;
-  padding: 12px 20px 20px;
-  border-top: 1px solid var(--blue);
-}
-
-.benefits {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 22px;
-}
-
-.benefit {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  font-size: 20px;
-  font-weight: bold;
-}
-
-.benefit-icon {
-  color: var(--light-blue);
-  font-size: 38px;
-}
-
-.benefit small {
-  display: block;
-  color: #d2dbe6;
-  font-size: 16px;
-  font-weight: normal;
-  margin-top: 4px;
-}
-
-/* FOOTER */
-
-footer {
-  border-top: 2px solid var(--blue);
-  background: #02060c;
-  text-align: center;
-  padding: 18px;
-  color: #e0e7ef;
-  font-size: 15px;
-}
-
-footer p {
-  margin: 7px;
-}
-
-.copyright {
-  color: #aeb9c6;
-}
-
-/* MOBILE RESPONSIVE */
-
-@media (max-width: 800px) {
-
-  .site-header {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 10px;
+  *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
+  body{background:#020409;color:#fff;overflow-x:hidden}
+  a{color:#fff;text-decoration:none}
+  /* TOP BAR */
+  .topbar{background:#0080ff;text-align:center;padding:7px;font-size:13px;font-weight:bold}
+  header{display:flex;justify-content:space-between;align-items:center;padding:12px 20px;background:#000;position:sticky;top:0;z-index:100;border-bottom:1px solid #1a2a44}
+  header img{height:58px;object-fit:contain}
+  nav{display:flex;gap:14px;align-items:center;font-size:14px;font-weight:700}
+  nav .loc{color:#1e90ff}
+  nav .cta{background:#0080ff;padding:9px 16px;border-radius:20px}
+  /* HERO - SUPER PRO */
+  .hero{position:relative}
+  .hero img{width:100%;height:480px;object-fit:cover;display:block}
+  .hero-overlay{position:absolute;inset:0;background:linear-gradient(to right,rgba(0,0,0,.95) 0%,rgba(0,0,0,.45) 55%,transparent 85%);display:flex;align-items:center;padding:0 22px}
+  .badge{background:#0080ff;padding:6px 12px;border-radius:20px;font-size:12px;font-weight:900;letter-spacing:1px}
+  .hero-text h1{font-size:44px;line-height:1.05;text-transform:uppercase;margin:12px 0}
+  .hero-text h1 span{color:#0080ff}
+  .hero-text p{color:#cfe8ff;font-size:16px;line-height:1.5;max-width:500px}
+  .stars{color:#FFC107;font-size:18px;margin:10px 0}
+  .btn{display:inline-block;background:#0080ff;color:#fff;padding:15px 32px;border-radius:10px;font-weight:900;font-size:18px;margin-top:12px;box-shadow:0 8px 20px rgba(0,128,255,.4)}
+  .btn2{display:inline-block;background:#fff;color:#000;padding:15px 22px;border-radius:10px;font-weight:900;font-size:16px;margin-top:12px;margin-left:8px}
+  .trust{display:flex;gap:18px;margin-top:16px;font-size:13px;color:#ddd;flex-wrap:wrap}
+  /* STATS */
+  .stats{display:flex;justify-content:space-around;background:#050a16;padding:18px;text-align:center;border-bottom:1px solid #1a2a44;flex-wrap:wrap;gap:10px}
+  .stats b{font-size:24px;color:#0080ff;display:block}
+  .stats span{font-size:12px;color:#bbb}
+  /* SECTIONS */
+  .wrap{max-width:1100px;margin:auto;padding:26px 16px 10px}
+  .wrap h2{color:#0080ff;text-align:center;font-size:26px}
+  .sub{text-align:center;color:#bbb;margin:8px 0 20px;font-size:14px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .card{border:1px solid #1e90ff;border-radius:16px;padding:20px;background:linear-gradient(180deg,#071226,#020409);box-shadow:0 8px 25px rgba(0,0,0,.4);position:relative}
+  .card.pop{border:2px solid #0080ff;box-shadow:0 0 20px rgba(0,128,255,.5)}
+  .card .tag{position:absolute;top:-10px;right:14px;background:#0080ff;padding:4px 10px;border-radius:20px;font-size:11px;font-weight:900}
+  .card h3{color:#fff;font-size:20px}
+  .card .price-row{display:flex;align-items:baseline;gap:8px;margin:10px 0}
+  .card .price{font-size:30px;font-weight:900}
+  .card .old{color:#777;text-decoration:line-through;font-size:14px}
+  .card ul{list-style:none;color:#ccc;font-size:14px;line-height:2}
+  .card ul li:before{content:"✓ ";color:#0080ff;font-weight:900}
+  .card button{width:100%;background:#0080ff;color:#fff;border:none;padding:13px;border-radius:10px;font-weight:900;font-size:16px;cursor:pointer;margin-top:12px}
+  /* BOOKING PRO */
+  .booking{background:#fff;color:#111;border-radius:18px;padding:24px;margin:24px auto;max-width:1100px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+  .booking h2{color:#000;text-align:center;font-size:28px}
+  .booking p{text-align:center;color:#555;font-size:14px;margin:6px 0 18px}
+  .steps{display:flex;justify-content:center;gap:8px;margin-bottom:18px;flex-wrap:wrap}
+  .steps span{background:#eef4ff;padding:8px 12px;border-radius:20px;font-size:12px;font-weight:bold;color:#0080ff}
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  label{font-weight:800;font-size:13px;display:block;margin-bottom:5px}
+  input,select,textarea{width:100%;padding:13px;border:2px solid #e5e5e5;border-radius:10px;font-size:15px;background:#f9f9f9}
+  input:focus,select:focus{border-color:#0080ff;outline:none;background:#fff}
+  .full{grid-column:1/-1}
+  .time-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .time-btn{padding:13px;border:2px solid #e5e5e5;border-radius:10px;background:#fff;cursor:pointer;font-weight:800}
+  .time-btn.active{background:#0080ff;color:#fff;border-color:#0080ff}
+  .book-btn{width:100%;background:#25D366;color:#fff;border:none;padding:17px;border-radius:12px;font-size:19px;font-weight:900;cursor:pointer;margin-top:16px}
+  .secure{text-align:center;font-size:12px;color:#888;margin-top:8px}
+  /* SOCIALS + REVIEWS */
+  .socials{text-align:center;padding:22px 16px;background:#050a16}
+  .socials h2{color:#0080ff;font-size:22px;margin-bottom:6px}
+  .socials p{color:#aaa;font-size:14px;margin-bottom:14px}
+  .soc{display:flex;justify-content:center;flex-wrap:wrap;gap:10px}
+  .soc a{padding:14px 20px;border-radius:12px;font-weight:900;font-size:15px;display:flex;gap:8px;align-items:center}
+  .ig{background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888)}
+  .fb{background:#1877F2}
+  .tt{background:#000;border:1px solid #333}
+  .wa{background:#25D366}
+  .reviews{max-width:1100px;margin:20px auto;padding:0 16px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+  .rev{background:#0a1224;border:1px solid #1a2a44;border-radius:14px;padding:16px}
+  .rev .stars{margin:0 0 8px}
+  .rev p{font-size:14px;color:#ccc;line-height:1.5}
+  .rev b{font-size:13px}
+  .why{max-width:1100px;margin:20px auto;border:1px solid #0080ff;border-radius:14px;padding:20px;text-align:center}
+  .why h2{color:#0080ff;font-size:20px;margin-bottom:14px}
+  .why-grid{display:flex;justify-content:space-around;flex-wrap:wrap;gap:12px;text-align:left}
+  footer{text-align:center;padding:18px;border-top:2px solid #0080ff;font-size:13px;line-height:1.9;color:#ddd;background:#000}
+  footer a{color:#1e90ff;font-weight:bold}
+  .sticky-book{position:fixed;bottom:0;left:0;right:0;background:#0080ff;text-align:center;padding:13px;font-weight:900;font-size:17px;z-index:200;display:none}
+  @media(max-width:700px){
+    header{flex-direction:column;gap:8px;padding:12px 10px}
+    header img{height:65px}
+    nav{font-size:12px;flex-wrap:wrap;justify-content:center}
+    .hero img{height:380px}
+    .hero-overlay{padding:0 16px}
+    .hero-text h1{font-size:30px}
+    .grid,.form-grid,.reviews{grid-template-columns:1fr}
+    .btn,.btn2{padding:13px 18px;font-size:16px}
+    .sticky-book{display:block}
+    body{padding-bottom:50px}
   }
-
-  .brand {
-    align-self: flex-start;
-  }
-
-  .brand img {
-    width: 165px;
-    height: 66px;
-  }
-
-  nav {
-    align-self: flex-end;
-    justify-content: flex-end;
-    flex-wrap: wrap;
-    gap: 12px;
-    font-size: 14px;
-  }
-
-  .pricing-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .benefits {
-    grid-template-columns: 1fr;
-  }
-
-  .hero {
-    min-height: 390px;
-  }
-}
-
-@media (max-width: 440px) {
-
-  h1 {
-    font-size: 34px;
-  }
-
-  .book-button {
-    font-size: 24px;
-    padding: 12px 38px;
-  }
-
-  .price-card {
-    padding: 13px;
-    gap: 10px;
-  }
-
-  .monthly {
-    font-size: 28px !important;
-  }
-}
-
 </style>
 </head>
-
 <body>
 
-<!-- HEADER -->
+<div class="topbar">⭐ 5-STAR RATED • WE COME TO YOU • BELMOPAN, BELIZE • SAME-DAY AVAILABLE</div>
 
-<header class="site-header">
-
-  <a class="brand" href="#home">
-    <img src="logo6.png" alt="DC Auto Detailing Logo">
-  </a>
-
+<header>
+  <img src="logo6.png" alt="DC AUTO DETAILING">
   <nav>
-    <a href="#services">Services</a>
-    <a href="#pricing">Pricing</a>
-    <a href="#about">About</a>
-    <a href="#contact">Contact</a>
-    <a class="location" href="#contact">
-      📍 Belmopan, Belize
-    </a>
+    <a href="#pricing">Pricing</a> | <a href="#book">Book</a> | <a href="#reviews">Reviews</a> | <a href="#socials">Socials</a>
+    <a class="loc" href="https://www.google.com/maps/search/?api=1&query=Belmopan,Belize" target="_blank">📍 Belmopan</a>
+    <a class="cta" href="#book">BOOK NOW</a>
   </nav>
-
 </header>
 
-<!-- HERO -->
-
-<main id="home">
-
-<section class="hero" id="services">
-
-  <div class="hero-content">
-
-    <h1>
-      DC AUTO DETAILING –<br>
-      We Come To You!
-    </h1>
-
-    <p class="tagline">
-      Our own water, our own electricity ✔
-    </p>
-
-    <a href="#contact" class="book-button">
-      BOOK NOW
-    </a>
-
-    <p class="hero-note">
-      Mobile detailing service — we come to your
-      home or office in Belmopan, Belize.
-    </p>
-
-  </div>
-
-</section>
-
-<!-- PRICING -->
-
-<section class="section" id="pricing">
-
-<h2 class="section-title">
-  PRICING — SIMPLE & TRANSPARENT
-</h2>
-
-<div class="pricing-grid">
-
-  <div class="price-card">
-    <div class="price-icon">🚘</div>
-    <div>
-      <h3>Exterior Only</h3>
-      <p><strong>Sedan — $30</strong></p>
-      <p>SUV/Truck — $40</p>
+<div class="hero">
+  <img src="https://images.unsplash.com/photo-1607860108855-64acf2078ed9?w=1400">
+  <div class="hero-overlay">
+    <div class="hero-text">
+      <span class="badge">● NOW BOOKING IN BELMOPAN</span>
+      <h1>DC AUTO<br><span>DETAILING</span><br>We Come To You!</h1>
+      <div class="stars">★★★★★ <span style="color:#fff;font-size:13px">5.0 • 120+ Happy Customers</span></div>
+      <p>Premium mobile car wash in Belmopan. Our own water, our own electricity. You relax at home — we make your car shine.</p>
+      <a class="btn" href="#book">BOOK YOUR WASH →</a>
+      <a class="btn2" href="#pricing">View Prices</a>
+      <div class="trust"><span>✔️ Licensed & Insured</span><span>💧 We Bring Water + Power</span><span>⏰ Same-Day Available</span></div>
     </div>
   </div>
-
-  <div class="price-card">
-    <div class="price-icon">✦</div>
-    <div>
-      <h3>Bundle – Wash + Interior</h3>
-      <p><strong>Sedan — $60</strong></p>
-      <p>SUV/Truck — $75</p>
-    </div>
-  </div>
-
-  <div class="price-card">
-    <div class="price-icon">▦</div>
-    <div>
-      <h3>Monthly Exterior</h3>
-      <p class="monthly">$99.99 / month</p>
-      <p class="description">
-        Monthly exterior wash, once per month
-      </p>
-    </div>
-  </div>
-
-  <div class="price-card">
-    <div class="price-icon">☆</div>
-    <div>
-      <h3>Monthly Bundle</h3>
-      <p class="monthly">$199.99 / month</p>
-      <p class="description">
-        Monthly full detail — wash + interior,
-        once per month
-      </p>
-    </div>
-  </div>
-
 </div>
 
-</section>
-
-<!-- ABOUT -->
-
-<section class="section why" id="about">
-
-<h2 class="section-title">
-  WHY CHOOSE DC AUTO DETAILING?
-</h2>
-
-<div class="benefits">
-
-  <div class="benefit">
-    <span class="benefit-icon">✔</span>
-    <div>
-      We Come To You
-      <small>Mobile Service Across Belize</small>
-    </div>
-  </div>
-
-  <div class="benefit">
-    <span class="benefit-icon">💧</span>
-    <div>
-      We Supply Our Own
-      <small>Water & Electricity</small>
-    </div>
-  </div>
-
-  <div class="benefit">
-    <span class="benefit-icon">⬟</span>
-    <div>
-      Professional, Insured &
-      <small>5-Star Rated</small>
-    </div>
-  </div>
-
+<div class="stats">
+  <div><b>500+</b><span>Cars Detailed</span></div>
+  <div><b>5.0 ★</b><span>Average Rating</span></div>
+  <div><b>100%</b><span>Mobile Service</span></div>
+  <div><b>30-90 min</b><span>Average Wash Time</span></div>
 </div>
 
-</section>
-
-</main>
-
-<!-- FOOTER -->
-
-<footer id="contact">
-
-<p>
-  <strong>
-    Serving Belize City • Belmopan • San Pedro
-    & Surrounding Areas
-  </strong>
-  | Contact: +501-XXX-XXXX
-  • dc.autodetailingbz@email.com
-</p>
-
-<p class="copyright">
-  © 2024 DC AUTO DETAILING
-  • Licensed & Insured
-  • All Rights Reserved
-</p>
-
-</footer>
-
-</body>
-</html>
+<div class="wrap" id="pricing">
+  <h2>PRICING — SIMPLE & TRANSPARENT</h2>
+  <p class="sub">No hidden fees. Pay after your wash. Tap SELECT to book instantly.</p>
+  <div class="grid">
+    <div class="card"><h3>🚗 Exterior Only</h3><div class="price-row"><span class="price">$30</span><span style="color:#bbb">Sedan • $40 SUV/Truck</span></div><ul><li>Foam Wash</li><li>Hand Wash & Dry</li><li>Wheels, Tires & Shine</li><li>Windows & Mirrors</li></ul><button onclick="selectService('Exterior Only')">SELECT & BOOK →</button></div>
+    <div class="card pop"><span class="tag">MOST POPULAR</span><h3>✨ Bundle — Wash + Interior</h3><div class="price-row"><span class="price">$60</span><span style="color:#bbb">Sedan • $75 SUV/Truck</span></div><ul><li>Full Exterior Wash</li><li>Full Vacuum & Interior Wipe</li><li>Dashboard, Doors & Console</li><li>Windows Inside & Out</li></ul><button onclick="selectService('Bundle - Wash + Interior')">SELECT & BOOK →</button></div>
+    <div class="card"><h3>📅 Monthly
