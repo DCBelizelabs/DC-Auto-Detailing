@@ -31,7 +31,6 @@
   .card .price{font-size:30px;font-weight:900}
   .card ul{list-style:none;color:#ccc;font-size:14px;line-height:2}
   .card button{width:100%;background:#0080ff;color:#fff;border:none;padding:13px;border-radius:10px;font-weight:900;font-size:16px;cursor:pointer;margin-top:12px}
-  /* DEAL - 4 WASHES */
   .deal{background:linear-gradient(135deg,#FFC107,#FF8A00);color:#000;border-radius:18px;padding:24px;margin:20px auto;max-width:1100px;text-align:center}
   .deal h2{font-size:28px}
   .deal-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
@@ -73,6 +72,11 @@
   .fb{background:#1877F2}.tt{background:#000;border:1px solid #333}.wa{background:#25D366}
   footer{text-align:center;padding:18px;border-top:2px solid #0080ff;font-size:13px;line-height:1.9;color:#ddd;background:#000}
   footer a{color:#1e90ff}
+  .addon-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:16px}
+  .addon{background:#0a1a33;border:1px solid #1e90ff;border-radius:12px;padding:16px;text-align:center}
+  .addon b{font-size:16px}
+  .addon p{color:#FFC107;font-weight:900;font-size:18px;margin-top:6px}
+  .addon span{color:#bbb;font-size:13px}
   @media(max-width:700px){
     header{flex-direction:column;gap:8px;padding:12px 10px}
     header img{height:110px}
@@ -80,7 +84,7 @@
     .hero img{height:360px}
     .hero-overlay{padding:0 16px}
     .hero-text h1{font-size:30px}
-    .grid,.form-grid,.deal-grid{grid-template-columns:1fr}
+    .grid,.form-grid,.deal-grid,.addon-grid{grid-template-columns:1fr}
     .slide img{height:300px}
   }
 </style>
@@ -91,7 +95,6 @@
   <nav>
   <a href="#work">Our Work</a> | <a href="#pricing">Pricing</a> | <a href="#book">Book</a>
     <a class="loc" href="https://www.google.com/maps/search/?api=1&query=Belmopan,Belize" target="_blank">📍 Belmopan</a>
- 
   </nav>
 </header>
 
@@ -105,6 +108,8 @@
     </div>
   </div>
 </div>
+
+<div class="work" id="work">
   <h2>📸 SOME OF OUR WORK</h2>
   <p>Slide to see before & after — real cars in Belmopan</p>
   <div class="slider">
@@ -134,25 +139,47 @@
 
 <div class="wrap" id="pricing">
   <h2>PRICING — SIMPLE & TRANSPARENT</h2>
-  <p class="sub">Single washes + Monthly 4-Wash Deals</p>
+  <p class="sub">Single washes + Monthly 4-Wash Deals • We Come To You • Our Own Water & Electricity</p>
   <div class="grid">
-    <div class="card"><h3>✨ Only</h3><div class="price">$30 <span style="font-size:15px;color:#bbb">Sedan • $40 SUV/Truck</span></div><ul><li>Foam Wash</li><li>Hand Wash & Dry</li><li>Wheels, Tires & Shine</li><li>Windows & Mirrors</li></ul><button onclick="selectService('Exterior Only')">SELECT & BOOK →</button></div>
-     <div class="card" style="border:2px solid #FFC107"><h3>⭐ Monthly Exterior — 4 WASHES</h3><div class="price">$99.99 <span style="font-size:15px;color:#bbb">/ month</span></div><ul><li><b>4 Exterior Washes / Month</b></li><li>1 Wash Every Week</li><li>Priority Booking</li><li>We Come To You</li></ul><button onclick="selectService('Monthly Exterior - $99.99 - 4 Washes')">SELECT & BOOK →</button></div>
-        <div class="card"><h3>✨ Bundle — Wash + Interior</h3><div class="price">$60 <span style="font-size:15px;color:#bbb">Sedan • $75 SUV/Truck</span></div><ul><li>Full Exterior Wash</li><li>Full Vacuum & Interior Wipe</li><li>Dashboard, Doors & Console</li><li>Windows Inside & Out</li></ul><button onclick="selectService('Bundle - Wash + Interior')">SELECT & BOOK →</button></div>
-  <div class="card" style="border:2px solid #FFC107"><h3>⭐ Monthly Bundle — 4 DETAILS</h3><div class="price">$199.99 <span style="font-size:15px;color:#bbb">/ month</span></div><ul><li><b>4 Full Details / Month</b></li><li>Interior + Exterior Every Week</li><li>Priority Booking</li><li>We Come To You</li></ul><button onclick="selectService('Monthly Bundle - $199.99 - 4 Full Details')">SELECT & BOOK →</button></div>
+    <div class="card"><h3>✨ Basic Wash</h3><div class="price">$30 <span style="font-size:15px;color:#bbb">Sedan • $40 SUV/Truck</span></div><ul><li>Foam Wash</li><li>Hand Wash & Dry</li><li>Wheels, Tires & Shine</li><li>Windows & Mirrors</li></ul><button onclick="selectService('Basic Wash - $30 / $40')">SELECT & BOOK →</button></div>
+    <div class="card"><h3>💎 Premium Wash</h3><div class="price">$45 <span style="font-size:15px;color:#bbb">Sedan • $60 SUV/Truck</span></div><ul><li>Everything in Basic</li><li>Vacuum</li><li>Dashboard Wipe</li><li>Door Jambs + Air Freshener</li></ul><button onclick="selectService('Premium Wash - $45 / $60')">SELECT & BOOK →</button></div>
+    <div class="card"><h3>✨ Bundle — Wash + Interior</h3><div class="price">$60 <span style="font-size:15px;color:#bbb">Sedan • $75 SUV/Truck</span></div><ul><li>Full Exterior Wash</li><li>Full Vacuum & Interior Wipe</li><li>Dashboard, Doors & Console</li><li>Windows Inside & Out</li></ul><button onclick="selectService('Bundle - Wash + Interior - $60 / $75')">SELECT & BOOK →</button></div>
+    <div class="card" style="border:2px solid #FFC107"><h3>🔥 Full Detail</h3><div class="price">$90 <span style="font-size:15px;color:#bbb">Sedan • $120 SUV/Truck</span></div><ul><li>Everything in Bundle</li><li>Seat Shampoo</li><li>Deep Interior Clean</li><li>Wax + Trim Dressing</li></ul><button onclick="selectService('Full Detail - $90 / $120')">SELECT & BOOK →</button></div>
+  </div>
+
+  <div class="deal">
+    <h2>🔥 MONTHLY DEAL — 4 WASHES • BEST SELLER</h2>
+    <p style="font-weight:700;margin-top:6px">Pay once, we come to you 4 times.</p>
+    <div class="deal-grid">
+      <div class="deal-card"><h3>⭐ Monthly Exterior — 4 WASHES</h3><div class="price">$99.99 <span style="font-size:15px;color:#bbb">/ month</span></div><p>4 Exterior Washes / Month<br>1 Wash Every Week<br>Priority Booking<br>We Come To You</p><button onclick="selectService('Monthly Exterior - $99.99 - 4 Washes')">SELECT & BOOK →</button></div>
+      <div class="deal-card"><h3>⭐ Monthly Bundle — 4 DETAILS</h3><div class="price">$199.99 <span style="font-size:15px;color:#bbb">/ month</span></div><p>4 Full Details / Month<br>Interior + Exterior Every Week<br>Priority Booking<br>We Come To You</p><button onclick="selectService('Monthly Bundle - $199.99 - 4 Full Details')">SELECT & BOOK →</button></div>
+    </div>
+  </div>
+
+  <h2 style="margin-top:24px">ADD-ONS — EASY EXTRA</h2>
+  <p class="sub">Add to any wash when you book</p>
+  <div class="addon-grid">
+    <div class="addon"><b>✨ Wax / Ceramic Spray</b><p>$20 - $35</p><span>Extra shine + protection</span></div>
+    <div class="addon"><b>💡 Headlight Restoration</b><p>$25 - $50</p><span>Clearer + brighter lights</span></div>
+    <div class="addon"><b>🪑 Seat Shampoo Only</b><p>$20 - $40</p><span>Deep clean seats</span></div>
+    <div class="addon"><b>🔧 Engine Bay Clean</b><p>$25</p><span>Degrease + wipe down</span></div>
+    <div class="addon"><b>🐾 Pet Hair / Heavy Dirt</b><p>+$10 - $20</p><span>Extra fee on any package</span></div>
+    <div class="addon"><b>🌸 Air Freshener</b><p>Free with Premium+</p><span>Fresh car smell</span></div>
   </div>
 </div>
 
 <div class="booking" id="book">
   <h2> Book Your Detail</h2>
-  <p>Fill this in — it sends straight to our WhatsApp</p>
+  <p style="text-align:center">Fill this in — it sends straight to our WhatsApp</p>
   <div class="form-grid">
     <div><label>1. Your Name *</label><input id="name" placeholder="Your full name"></div>
     <div><label>2. Your Phone Number *</label><input id="phone" placeholder="+501 6XX-XXXX"></div>
     <div><label>3. Type of Wash *</label>
       <select id="service">
-        <option>Exterior Only - $30 / $40</option>
+        <option>Basic Wash - $30 / $40</option>
+        <option>Premium Wash - $45 / $60</option>
         <option>Bundle - Wash + Interior - $60 / $75</option>
+        <option>Full Detail - $90 / $120</option>
         <option>Monthly Exterior - $99.99 - 4 Washes</option>
         <option>Monthly Bundle - $199.99 - 4 Full Details</option>
       </select>
@@ -176,7 +203,7 @@
       <button type="button" class="time-btn" onclick="pickTime(this,'4:00 PM')">4:00 PM</button>
       <button type="button" class="time-btn" onclick="pickTime(this,'6:00 PM')">6:00 PM</button>
     </div></div>
-    <div class="full"><label>Notes</label><textarea id="notes" rows="2" placeholder="Car color, gate code, etc..."></textarea></div>
+    <div class="full"><label>Notes / Add-Ons</label><textarea id="notes" rows="2" placeholder="Add-ons: Wax, Headlights, Seat Shampoo, Engine Bay... Car color, gate code, etc..."></textarea></div>
   </div>
   <button class="book-btn" onclick="bookNow()">BOOK ON WHATSAPP </button>
 </div>
@@ -229,12 +256,11 @@ function pickTime(btn, time){
   selectedTime = time;
 }
 function selectService(service){
-  document.getElementById('service').value = service;
+  const s = document.getElementById('service');
+  for(let i=0;i<s.options.length;i++){ if(s.options[i].text.startsWith(service.split(' - ')[0])){ s.selectedIndex=i; break; } }
+  // Fallback: try exact match
+  for(let i=0;i<s.options.length;i++){ if(s.options[i].text===service){ s.selectedIndex=i; break; } }
   document.getElementById('book').scrollIntoView({behavior:'smooth'});
-}
-function claimDeal(plan){
-  const msg = `Hi DC Auto Detailing! I want to CLAIM THE DEAL 🔥%0A%0APlan: ${plan}%0ACode: DC99%0A%0AI want to book in Belmopan!`;
-  window.open(`https://wa.me/${MY_WHATSAPP}?text=${msg}`, '_blank');
 }
 function bookNow(){
   const name = document.getElementById('name').value;
@@ -254,5 +280,3 @@ if(d){ d.min = new Date().toISOString().split('T')[0]; }
 
 </body>
 </html>
-
-
