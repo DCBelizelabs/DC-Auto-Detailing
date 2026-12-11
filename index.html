@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -11,7 +10,7 @@
   a{color:#fff;text-decoration:none}
   .topbar{background:#FFC107;color:#000;text-align:center;padding:10px;font-size:14px;font-weight:900}
   header{display:flex;justify-content:space-between;align-items:center;padding:12px 20px;background:#000;position:sticky;top:0;z-index:100}
-  header img{height:110px}
+  header img{height:80px}
   nav{display:flex;gap:12px;align-items:center;font-size:14px;font-weight:700}
   nav .loc{color:#1e90ff}
   nav .cta{background:#0080ff;padding:9px 16px;border-radius:20px}
@@ -87,11 +86,15 @@
 </style>
 </head>
 <body>
+
+<div class="topbar">🔥 MONTHLY DEAL: $99.99 = 4 WASHES • $199.99 = 4 FULL DETAILS</div>
+
 <header>
   <img src="logo6.png" alt="DC AUTO DETAILING">
   <nav>
-   <a href="#work">Our Work</a> | <a href="#pricing">Pricing</a> | <a href="#book">Book</a>
+    <a href="#deal">Deal 🔥</a> | <a href="#work">Our Work</a> | <a href="#pricing">Pricing</a> | <a href="#book">Book</a>
     <a class="loc" href="https://www.google.com/maps/search/?api=1&query=Belmopan,Belize" target="_blank">📍 Belmopan</a>
+    <a class="cta" href="#book">BOOK NOW</a>
   </nav>
 </header>
 
@@ -99,13 +102,34 @@
   <img src="https://images.unsplash.com/photo-1607860108855-64acf2078ed9?w=1400">
   <div class="hero-overlay">
     <div class="hero-text">
+      <span class="badge">🔥 $99.99 = 4 WASHES • $199.99 = 4 FULL DETAILS</span>
       <h1>DC AUTO<br><span>DETAILING</span><br>We Come To You!</h1>
       <p>Premium mobile car wash in Belmopan. Our own water, our own electricity. Lock in 4 washes a month.</p>
-      <a class="cta" href="#book">BOOK NOW</a>  
+      <a class="btn" href="#deal">CLAIM MY 4 WASHES →</a>
+    </div>
   </div>
 </div>
 
-
+<!-- MONTHLY DEAL - 4 WASHES -->
+<div class="deal" id="deal">
+  <h2>🔥 MONTHLY DEAL — 4 WASHES A MONTH</h2>
+  <p><b>Pay once a month. Get 4 washes. We come to you in Belmopan.</b></p>
+  <div class="deal-grid">
+    <div class="deal-card">
+      <h3>📅 MONTHLY EXTERIOR</h3>
+      <div class="price">$99.99 <span style="font-size:16px;color:#bbb">/ month</span></div>
+      <p>✅ <b>4 Exterior Washes</b> / Month<br>✅ 1 Wash Every Week<br>✅ Priority Booking • We Come To You<br>✅ Cancel Anytime</p>
+      <button onclick="claimDeal('Monthly Exterior - $99.99 - 4 Washes')">CLAIM 4 WASHES - $99.99 💬</button>
+    </div>
+    <div class="deal-card">
+      <h3>⭐ MONTHLY BUNDLE - BEST VALUE</h3>
+      <div class="price">$199.99 <span style="font-size:16px;color:#bbb">/ month</span></div>
+      <p>✅ <b>4 Full Details</b> / Month<br>✅ Wash + Interior Every Week<br>✅ Priority Booking • We Come To You<br>✅ Cancel Anytime</p>
+      <button onclick="claimDeal('Monthly Bundle - $199.99 - 4 Full Details')" style="background:#0080ff;color:#fff">CLAIM 4 DETAILS - $199.99 💬</button>
+    </div>
+  </div>
+  <div style="background:#000;color:#FFC107;display:inline-block;padding:8px 18px;border-radius:20px;font-weight:900;letter-spacing:2px">USE CODE: DC99 • 4 WASHES A MONTH</div>
+</div>
 
 <div class="work" id="work">
   <h2>📸 SOME OF OUR WORK</h2>
@@ -258,3 +282,5 @@ if(d){ d.min = new Date().toISOString().split('T')[0]; }
 
 </body>
 </html>
+
+
