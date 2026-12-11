@@ -8,54 +8,40 @@
   *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
   body{background:#020409;color:#fff;overflow-x:hidden}
   a{color:#fff;text-decoration:none}
-  header{display:flex;justify-content:space-between;align-items:center;padding:10px 30px;background:#000}
-  header img{height:55px;width:auto;max-width:160px;object-fit:contain}
-  nav{display:flex;gap:12px;align-items:center;font-size:14px;font-weight:bold;white-space:nowrap}
+  header{display:flex;justify-content:space-between;align-items:center;padding:10px 40px;background:#000}
+  header img{height:55px}
+  nav{display:flex;gap:14px;align-items:center;font-size:14px;font-weight:bold}
   nav .loc{color:#1e90ff}
-  .hero{position:relative;width:100%}
-  .hero img{width:100%;height:430px;object-fit:cover;display:block}
-  .hero-overlay{position:absolute;top:0;left:0;width:100%;height:100%;background:linear-gradient(to right,rgba(0,0,0,.95) 0%,rgba(0,0,0,.4) 50%,transparent 80%);display:flex;align-items:center;padding:0 40px}
+  .hero{position:relative}
+  .hero img{width:100%;height:440px;object-fit:cover;display:block}
+  .hero-overlay{position:absolute;inset:0;background:linear-gradient(to right,rgba(0,0,0,.92) 0%,rgba(0,0,0,.35) 50%,transparent 80%);display:flex;align-items:center;padding:0 45px}
   .hero-text h1{font-size:42px;line-height:1.1;text-transform:uppercase}
   .hero-text p{color:#7cc4ff;margin:10px 0;font-size:16px}
   .btn{display:inline-block;background:#0080ff;color:#fff;padding:13px 42px;border-radius:8px;font-weight:900;font-size:20px}
   .hero-small{font-size:12px;color:#ddd;margin-top:12px}
-  .wrap{max-width:1060px;margin:auto;padding:20px 16px 10px}
-  .wrap h2{color:#0080ff;text-align:center;font-size:22px;margin-bottom:16px;line-height:1.3}
+  .wrap{max-width:1080px;margin:auto;padding:20px 18px 10px}
+  .wrap h2{color:#0080ff;text-align:center;font-size:22px;margin-bottom:16px}
   .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-  .card{border:1px solid #0080ff;border-radius:10px;padding:18px;background:#040a14;box-shadow:0 0 14px rgba(0,128,255,.35);display:flex;gap:12px;min-width:0}
-  .card .icon{font-size:24px;flex-shrink:0}
-  .card .content{min-width:0;flex:1}
-  .card h3{color:#0080ff;font-size:19px;line-height:1.2}
-  .card .big{font-size:21px;font-weight:800;white-space:nowrap}
-  .card .sub{color:#bbb;font-size:17px;white-space:nowrap}
+  .card{border:1px solid #0080ff;border-radius:10px;padding:18px;background:#040a14;box-shadow:0 0 14px rgba(0,128,255,.4);display:flex;gap:14px}
+  .card h3{color:#0080ff;font-size:19px}
+  .card .big{font-size:22px;font-weight:800}
+  .card .sub{color:#bbb;font-size:17px}
   .card .desc{color:#aaa;font-size:13px;margin-top:4px}
-  .card .price{font-size:28px;font-weight:900;white-space:nowrap}
-  .why{max-width:1060px;margin:14px auto 20px;border:1px solid #0080ff;border-radius:10px;padding:18px;text-align:center;box-shadow:0 0 14px rgba(0,128,255,.3)}
+  .card .price{font-size:30px;font-weight:900}
+  .why{max-width:1080px;margin:14px auto 20px;border:1px solid #0080ff;border-radius:10px;padding:18px;text-align:center;box-shadow:0 0 14px rgba(0,128,255,.35)}
   .why h2{color:#0080ff;font-size:20px;margin-bottom:14px}
   .why-grid{display:flex;justify-content:space-around;flex-wrap:wrap;gap:12px;text-align:left}
-  .why-item{display:flex;gap:10px;max-width:280px}
-  .why-item b{font-size:15px}
-  .why-item p{color:#bbb;font-size:13px}
-  footer{text-align:center;padding:14px;border-top:2px solid #0080ff;font-size:12px;line-height:1.6;color:#ddd}
-  footer .copy{color:#777}
+  footer{text-align:center;padding:16px;border-top:2px solid #0080ff;font-size:13px;line-height:2;color:#ddd}
+  footer a{color:#1e90ff;font-weight:bold}
   @media(max-width:700px){
     header{flex-direction:column;gap:8px;padding:12px 10px;text-align:center}
-    header img{height:70px;max-width:200px}
-    nav{font-size:13px;gap:8px;flex-wrap:wrap;justify-content:center;white-space:normal}
+    header img{height:65px}
+    nav{font-size:13px;flex-wrap:wrap;justify-content:center}
     .hero img{height:340px}
-    .hero-overlay{padding:0 16px;background:linear-gradient(to bottom,rgba(0,0,0,.7),rgba(0,0,0,.4))}
+    .hero-overlay{padding:0 16px}
     .hero-text h1{font-size:27px}
-    .hero-text p{font-size:14px}
-    .btn{padding:12px 30px;font-size:18px}
-    .wrap{padding:18px 14px 10px}
-    .wrap h2{font-size:20px}
     .grid{grid-template-columns:1fr}
-    .card{padding:16px}
-    .card .big{font-size:19px}
-    .card .sub{font-size:16px}
-    .card .price{font-size:26px}
     .why-grid{flex-direction:column;align-items:center;text-align:center}
-    .why-item{justify-content:center;text-align:left}
   }
 </style>
 </head>
@@ -65,7 +51,8 @@
   <img src="logo6.png" alt="DC AUTO DETAILING">
   <nav>
     <a href="#services">Services</a> | <a href="#pricing">Pricing</a> | <a href="#about">About</a> | <a href="#contact">Contact</a>
-    <span class="loc">📍 Belmopan, Belize</span>
+    <!-- NOW CLICKABLE - OPENS MAPS -->
+    <a class="loc" href="https://www.google.com/maps/search/?api=1&query=Belmopan,Belize" target="_blank">📍 Belmopan, Belize</a>
   </nav>
 </header>
 
@@ -75,34 +62,38 @@
     <div class="hero-text">
       <h1>DC Auto Detailing -<br>We Come To You!</h1>
       <p>Our own water, our own electricity ✓</p>
-      <a class="btn" href="https://wa.me/501XXXXXXXX">BOOK NOW</a>
+      <a class="btn" href="https://wa.me/501XXXXXXXX?text=Hi%20DC%20Auto%20Detailing!%20I%20want%20to%20book%20in%20Belmopan">BOOK NOW</a>
       <div class="hero-small">Mobile detailing service — we come to your home or office in Belmopan, Belize</div>
     </div>
   </div>
 </div>
 
-<div class="wrap" id="pricing">
-  <h2>PRICING — SIMPLE & TRANSPARENT</h2>
+<div class="wrap" id="services">
+  <h2 id="pricing">PRICING — SIMPLE & TRANSPARENT</h2>
   <div class="grid">
-    <div class="card"><div class="icon">🚗</div><div class="content"><h3>Exterior Only</h3><div class="big">Sedan — $30</div><div class="sub">SUV/Truck — $40</div></div></div>
-    <div class="card"><div class="icon">✨</div><div class="content"><h3>Bundle — Wash + Interior</h3><div class="big">Sedan — $60</div><div class="sub">SUV/Truck — $75</div></div></div>
-    <div class="card"><div class="icon">📅</div><div class="content"><h3>Monthly Exterior</h3><div class="price">$99.99 / month</div><div class="desc">Monthly exterior wash, once per month</div></div></div>
-    <div class="card"><div class="icon">⭐</div><div class="content"><h3>Monthly Bundle</h3><div class="price">$199.99 / month</div><div class="desc">Monthly full detail — wash + interior, once per month</div></div></div>
+    <div class="card"><div><h3>🚗 Exterior Only</h3><div class="big">Sedan — $30</div><div class="sub">SUV/Truck — $40</div></div></div>
+    <div class="card"><div><h3>✨ Bundle — Wash + Interior</h3><div class="big">Sedan — $60</div><div class="sub">SUV/Truck — $75</div></div></div>
+    <div class="card"><div><h3>📅 Monthly Exterior</h3><div class="price">$99.99 / month</div><div class="desc">Monthly exterior wash, once per month</div></div></div>
+    <div class="card"><div><h3>⭐ Monthly Bundle</h3><div class="price">$199.99 / month</div><div class="desc">Monthly full detail — wash + interior, once per month</div></div></div>
   </div>
 </div>
 
 <div class="why" id="about">
   <h2>WHY CHOOSE DC AUTO DETAILING?</h2>
   <div class="why-grid">
-    <div class="why-item"><div>✔️</div><div><b>We Come To You</b><p>Mobile Service Across Belize</p></div></div>
-    <div class="why-item"><div>💧</div><div><b>We Supply Our Own</b><p>Water & Electricity</p></div></div>
-    <div class="why-item"><div>🛡️</div><div><b>Professional, Insured &</b><p>5-Star Rated</p></div></div>
+    <div><b>✔️ We Come To You</b><p style="color:#bbb;font-size:13px">Mobile Service Across Belize</p></div>
+    <div><b>💧 We Supply Our Own</b><p style="color:#bbb;font-size:13px">Water & Electricity</p></div>
+    <div><b>🛡️ Professional, Insured &</b><p style="color:#bbb;font-size:13px">5-Star Rated</p></div>
   </div>
 </div>
 
 <footer id="contact">
-  Serving Belize City • Belmopan • San Pedro • & Surrounding Areas • Contact: +501-XXX-XXXX • dc.autodetailingbz@email.com<br>
-  <span class="copy">© 2024 DC AUTO DETAILING • Licensed & Insured • All Rights Reserved</span>
+  <!-- NOW CLICKABLE -->
+  Serving <a href="https://www.google.com/maps/search/?api=1&query=Belmopan,Belize" target="_blank">Belmopan, Belize</a> • 
+  <a href="https://wa.me/501XXXXXXXX">WhatsApp Us</a> • 
+  <a href="tel:+501XXXXXXXX">Call +501-XXX-XXXX</a><br>
+  <a href="mailto:dc.autodetailingbz@email.com">dc.autodetailingbz@email.com</a><br>
+  <span style="color:#777">© 2024 DC AUTO DETAILING • Licensed & Insured • All Rights Reserved</span>
 </footer>
 
 </body>
