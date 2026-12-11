@@ -4,61 +4,98 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DC Auto Detailing - Belmopan, Belize</title>
+<title>DC Auto Detailing | Belmopan, Belize</title>
 <style>
-  *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+  *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
   body{background:#020409;color:#fff;overflow-x:hidden}
   a{color:#fff;text-decoration:none}
-  header{display:flex;justify-content:space-between;align-items:center;padding:10px 40px;background:#000}
-  header img{height:55px;object-fit:contain}
-  nav{display:flex;gap:14px;align-items:center;font-size:14px;font-weight:bold}
+  .topbar{background:#FFC107;color:#000;text-align:center;padding:10px;font-size:14px;font-weight:900}
+  header{display:flex;justify-content:space-between;align-items:center;padding:12px 20px;background:#000;position:sticky;top:0;z-index:100}
+  header img{height:80px}
+  nav{display:flex;gap:12px;align-items:center;font-size:14px;font-weight:700}
   nav .loc{color:#1e90ff}
+  nav .cta{background:#0080ff;padding:9px 16px;border-radius:20px}
   .hero{position:relative}
   .hero img{width:100%;height:440px;object-fit:cover;display:block}
-  .hero-overlay{position:absolute;inset:0;background:linear-gradient(to right,rgba(0,0,0,.92) 0%,rgba(0,0,0,.35) 50%,transparent 80%);display:flex;align-items:center;padding:0 45px}
-  .hero-text h1{font-size:42px;line-height:1.1;text-transform:uppercase}
-  .hero-text p{color:#7cc4ff;margin:10px 0;font-size:16px}
-  .btn{display:inline-block;background:#0080ff;color:#fff;padding:13px 42px;border-radius:8px;font-weight:900;font-size:20px}
-  .hero-small{font-size:12px;color:#ddd;margin-top:12px}
-  .wrap{max-width:1080px;margin:auto;padding:20px 18px 10px}
-  .wrap h2{color:#0080ff;text-align:center;font-size:22px;margin-bottom:16px}
-  .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-  .card{border:1px solid #0080ff;border-radius:10px;padding:18px;background:linear-gradient(180deg,#050a16,#020409);box-shadow:0 0 14px rgba(0,128,255,.4);display:flex;gap:14px}
-  .card .icon{font-size:26px}
-  .card h3{color:#0080ff;font-size:19px}
-  .card .big{font-size:22px;font-weight:800}
-  .card .sub{color:#bbb;font-size:17px}
-  .card .desc{color:#aaa;font-size:13px;margin-top:4px}
+  .hero-overlay{position:absolute;inset:0;background:linear-gradient(to right,rgba(0,0,0,.95) 0%,rgba(0,0,0,.4) 55%,transparent 85%);display:flex;align-items:center;padding:0 22px}
+  .badge{background:#FFC107;color:#000;padding:6px 12px;border-radius:20px;font-size:12px;font-weight:900}
+  .hero-text h1{font-size:40px;line-height:1.05;text-transform:uppercase;margin:12px 0}
+  .hero-text h1 span{color:#0080ff}
+  .hero-text p{color:#cfe8ff;font-size:16px;max-width:500px}
+  .btn{display:inline-block;background:#0080ff;color:#fff;padding:15px 32px;border-radius:10px;font-weight:900;font-size:18px;margin-top:12px}
+  .wrap{max-width:1100px;margin:auto;padding:24px 16px 10px}
+  .wrap h2{color:#0080ff;text-align:center;font-size:26px}
+  .sub{text-align:center;color:#bbb;margin:8px 0 20px;font-size:14px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .card{border:1px solid #1e90ff;border-radius:16px;padding:20px;background:#071226}
+  .card h3{font-size:20px}
   .card .price{font-size:30px;font-weight:900}
-  .why{max-width:1080px;margin:14px auto 20px;border:1px solid #0080ff;border-radius:10px;padding:18px;text-align:center;background:#020409;box-shadow:0 0 14px rgba(0,128,255,.35)}
-  .why h2{color:#0080ff;font-size:20px;margin-bottom:14px}
-  .why-grid{display:flex;justify-content:space-around;flex-wrap:wrap;gap:12px;text-align:left}
-  .why-item{display:flex;gap:10px;max-width:280px;align-items:flex-start}
-  .why-item b{font-size:15px}
-  .why-item p{color:#bbb;font-size:13px}
-  footer{text-align:center;padding:14px;border-top:2px solid #0080ff;font-size:12px;line-height:1.6;color:#ddd}
-  footer .copy{color:#777}
-  footer a{color:#1e90ff;font-weight:bold}
+  .card ul{list-style:none;color:#ccc;font-size:14px;line-height:2}
+  .card button{width:100%;background:#0080ff;color:#fff;border:none;padding:13px;border-radius:10px;font-weight:900;font-size:16px;cursor:pointer;margin-top:12px}
+  /* DEAL - 4 WASHES */
+  .deal{background:linear-gradient(135deg,#FFC107,#FF8A00);color:#000;border-radius:18px;padding:24px;margin:20px auto;max-width:1100px;text-align:center}
+  .deal h2{font-size:28px}
+  .deal-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+  .deal-card{background:#000;color:#fff;border-radius:14px;padding:20px;border:2px solid #FFC107}
+  .deal-card h3{color:#FFC107;font-size:19px}
+  .deal-card .price{font-size:38px;font-weight:900}
+  .deal-card p{color:#ccc;font-size:14px;margin:6px 0;line-height:1.6}
+  .deal-card button{background:#FFC107;color:#000;border:none;padding:13px;border-radius:10px;font-weight:900;font-size:16px;cursor:pointer;width:100%;margin-top:8px}
+  .work{max-width:1100px;margin:20px auto;padding:0 16px}
+  .work h2{color:#0080ff;text-align:center;font-size:26px}
+  .work p{text-align:center;color:#bbb;margin:8px 0 16px;font-size:14px}
+  .slider{position:relative;border-radius:16px;overflow:hidden;border:2px solid #0080ff;box-shadow:0 0 20px rgba(0,128,255,.4)}
+  .slides{display:flex;transition:transform .5s ease}
+  .slide{min-width:100%;position:relative}
+  .slide img{width:100%;height:420px;object-fit:cover;display:block}
+  .slide-label{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,rgba(0,0,0,.9));padding:30px 18px 16px}
+  .slide-label b{font-size:20px}
+  .slide-label p{font-size:14px;color:#ccc;margin-top:4px}
+  .slide-label span{background:#0080ff;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:900}
+  .arrow{position:absolute;top:50%;transform:translateY(-50%);background:rgba(0,0,0,.7);color:#fff;border:2px solid #fff;width:44px;height:44px;border-radius:50%;font-size:20px;cursor:pointer;z-index:5}
+  .prev{left:12px}.next{right:12px}
+  .dots{text-align:center;margin-top:12px}
+  .dot{display:inline-block;width:12px;height:12px;background:#444;border-radius:50%;margin:0 4px;cursor:pointer}
+  .dot.active{background:#0080ff;width:28px;border-radius:10px}
+  .booking{background:#fff;color:#111;border-radius:18px;padding:24px;margin:24px auto;max-width:1100px}
+  .booking h2{color:#000;text-align:center;font-size:28px}
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+  label{font-weight:800;font-size:14px;display:block;margin-bottom:6px}
+  input,select,textarea{width:100%;padding:14px;border:2px solid #e5e5e5;border-radius:10px;font-size:16px;background:#f9f9f9}
+  .full{grid-column:1/-1}
+  .time-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .time-btn{padding:13px;border:2px solid #e5e5e5;border-radius:10px;background:#fff;cursor:pointer;font-weight:800}
+  .time-btn.active{background:#0080ff;color:#fff;border-color:#0080ff}
+  .book-btn{width:100%;background:#25D366;color:#fff;border:none;padding:17px;border-radius:12px;font-size:19px;font-weight:900;cursor:pointer;margin-top:16px}
+  .socials{text-align:center;padding:22px 16px;background:#050a16}
+  .soc{display:flex;justify-content:center;flex-wrap:wrap;gap:10px}
+  .soc a{padding:14px 20px;border-radius:12px;font-weight:900;font-size:15px}
+  .ig{background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888)}
+  .fb{background:#1877F2}.tt{background:#000;border:1px solid #333}.wa{background:#25D366}
+  footer{text-align:center;padding:18px;border-top:2px solid #0080ff;font-size:13px;line-height:1.9;color:#ddd;background:#000}
+  footer a{color:#1e90ff}
   @media(max-width:700px){
-    header{flex-direction:column;gap:8px;padding:12px 10px;text-align:center}
-    header img{height:65px}
-    nav{font-size:13px;flex-wrap:wrap;justify-content:center}
-    .hero img{height:340px}
-    .hero-overlay{padding:0 16px;background:linear-gradient(to bottom,rgba(0,0,0,.7),rgba(0,0,0,.3))}
-    .hero-text h1{font-size:27px}
-    .grid{grid-template-columns:1fr}
-    .why-grid{flex-direction:column;align-items:center;text-align:center}
-    .why-item{justify-content:center;text-align:left}
+    header{flex-direction:column;gap:8px;padding:12px 10px}
+    header img{height:80px}
+    nav{font-size:12px;flex-wrap:wrap;justify-content:center}
+    .hero img{height:360px}
+    .hero-overlay{padding:0 16px}
+    .hero-text h1{font-size:30px}
+    .grid,.form-grid,.deal-grid{grid-template-columns:1fr}
+    .slide img{height:300px}
   }
 </style>
 </head>
 <body>
 
+<div class="topbar">🔥 MONTHLY DEAL: $99.99 = 4 WASHES • $199.99 = 4 FULL DETAILS</div>
+
 <header>
   <img src="logo6.png" alt="DC AUTO DETAILING">
   <nav>
-    <a href="#services">Services</a> | <a href="#pricing">Pricing</a> | <a href="#about">About</a> | <a href="#contact">Contact</a>
-    <a class="loc" href="https://www.google.com/maps/search/?api=1&query=Belmopan,Belize" target="_blank">📍 Belmopan, Belize</a>
+    <a href="#deal">Deal 🔥</a> | <a href="#work">Our Work</a> | <a href="#pricing">Pricing</a> | <a href="#book">Book</a>
+    <a class="loc" href="https://www.google.com/maps/search/?api=1&query=Belmopan,Belize" target="_blank">📍 Belmopan</a>
+    <a class="cta" href="#book">BOOK NOW</a>
   </nav>
 </header>
 
@@ -66,37 +103,183 @@
   <img src="https://images.unsplash.com/photo-1607860108855-64acf2078ed9?w=1400">
   <div class="hero-overlay">
     <div class="hero-text">
-      <h1>DC Auto Detailing -<br>We Come To You!</h1>
-      <p>Our own water, our own electricity ✓</p>
-      <a class="btn" href="https://wa.me/501XXXXXXXX">BOOK NOW</a>
-      <div class="hero-small">Mobile detailing service — we come to your home or office in Belmopan, Belize</div>
+      <span class="badge">🔥 $99.99 = 4 WASHES • $199.99 = 4 FULL DETAILS</span>
+      <h1>DC AUTO<br><span>DETAILING</span><br>We Come To You!</h1>
+      <p>Premium mobile car wash in Belmopan. Our own water, our own electricity. Lock in 4 washes a month.</p>
+      <a class="btn" href="#deal">CLAIM MY 4 WASHES →</a>
     </div>
   </div>
 </div>
 
+<!-- MONTHLY DEAL - 4 WASHES -->
+<div class="deal" id="deal">
+  <h2>🔥 MONTHLY DEAL — 4 WASHES A MONTH</h2>
+  <p><b>Pay once a month. Get 4 washes. We come to you in Belmopan.</b></p>
+  <div class="deal-grid">
+    <div class="deal-card">
+      <h3>📅 MONTHLY EXTERIOR</h3>
+      <div class="price">$99.99 <span style="font-size:16px;color:#bbb">/ month</span></div>
+      <p>✅ <b>4 Exterior Washes</b> / Month<br>✅ 1 Wash Every Week<br>✅ Priority Booking • We Come To You<br>✅ Cancel Anytime</p>
+      <button onclick="claimDeal('Monthly Exterior - $99.99 - 4 Washes')">CLAIM 4 WASHES - $99.99 💬</button>
+    </div>
+    <div class="deal-card">
+      <h3>⭐ MONTHLY BUNDLE - BEST VALUE</h3>
+      <div class="price">$199.99 <span style="font-size:16px;color:#bbb">/ month</span></div>
+      <p>✅ <b>4 Full Details</b> / Month<br>✅ Wash + Interior Every Week<br>✅ Priority Booking • We Come To You<br>✅ Cancel Anytime</p>
+      <button onclick="claimDeal('Monthly Bundle - $199.99 - 4 Full Details')" style="background:#0080ff;color:#fff">CLAIM 4 DETAILS - $199.99 💬</button>
+    </div>
+  </div>
+  <div style="background:#000;color:#FFC107;display:inline-block;padding:8px 18px;border-radius:20px;font-weight:900;letter-spacing:2px">USE CODE: DC99 • 4 WASHES A MONTH</div>
+</div>
+
+<div class="work" id="work">
+  <h2>📸 SOME OF OUR WORK</h2>
+  <p>Slide to see before & after — real cars in Belmopan</p>
+  <div class="slider">
+    <div class="slides" id="slides">
+      <div class="slide">
+        <img src="work1.jpg" onerror="this.src='https://images.unsplash.com/photo-1607860108855-64acf2078ed9?w=1200'">
+        <div class="slide-label"><span>BEFORE & AFTER</span><br><b>Black SUV - Full Detail</b><p>Foam wash + interior • Belmopan</p></div>
+      </div>
+      <div class="slide">
+        <img src="work2.jpg" onerror="this.src='https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=1200'">
+        <div class="slide-label"><span>EXTERIOR WASH</span><br><b>Red Car - Exterior Only</b><p>Foam + hand wash + tire shine</p></div>
+      </div>
+      <div class="slide">
+        <img src="work3.jpg" onerror="this.src='https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=1200'">
+        <div class="slide-label"><span>BUNDLE</span><br><b>Sports Car - Bundle Detail</b><p>Interior + Exterior • $60 Sedan</p></div>
+      </div>
+      <div class="slide">
+        <img src="work4.jpg" onerror="this.src='https://images.unsplash.com/photo-1605559424843-9e4c228f8cb6?w=1200'">
+        <div class="slide-label"><span>INTERIOR</span><br><b>Interior Deep Clean</b><p>Vacuum + dashboard + doors</p></div>
+      </div>
+    </div>
+    <button class="arrow prev" onclick="moveSlide(-1)">‹</button>
+    <button class="arrow next" onclick="moveSlide(1)">›</button>
+  </div>
+  <div class="dots" id="dots"></div>
+</div>
+
 <div class="wrap" id="pricing">
   <h2>PRICING — SIMPLE & TRANSPARENT</h2>
+  <p class="sub">Single washes + Monthly 4-Wash Deals</p>
   <div class="grid">
-    <div class="card"><div class="icon">🚗</div><div><h3>Exterior Only</h3><div class="big">Sedan — $30</div><div class="sub">SUV/Truck — $40</div></div></div>
-    <div class="card"><div class="icon">✨</div><div><h3>Bundle — Wash + Interior</h3><div class="big">Sedan — $60</div><div class="sub">SUV/Truck — $75</div></div></div>
-    <div class="card"><div class="icon">📅</div><div><h3>Monthly Exterior</h3><div class="price">$99.99 / month</div><div class="desc">Monthly exterior wash, 4 time per month</div></div></div>
-    <div class="card"><div class="icon">⭐</div><div><h3>Monthly Bundle</h3><div class="price">$199.99 / month</div><div class="desc">Monthly full detail — wash + interior, 4 times per  month</div></div></div>
+    <div class="card"><h3>🚗 Exterior Only</h3><div class="price">$30 <span style="font-size:15px;color:#bbb">Sedan • $40 SUV/Truck</span></div><ul><li>Foam Wash</li><li>Hand Wash & Dry</li><li>Wheels, Tires & Shine</li><li>Windows & Mirrors</li></ul><button onclick="selectService('Exterior Only')">SELECT & BOOK →</button></div>
+    <div class="card"><h3>✨ Bundle — Wash + Interior</h3><div class="price">$60 <span style="font-size:15px;color:#bbb">Sedan • $75 SUV/Truck</span></div><ul><li>Full Exterior Wash</li><li>Full Vacuum & Interior Wipe</li><li>Dashboard, Doors & Console</li><li>Windows Inside & Out</li></ul><button onclick="selectService('Bundle - Wash + Interior')">SELECT & BOOK →</button></div>
+    <div class="card" style="border:2px solid #FFC107"><h3>📅 Monthly Exterior — 4 WASHES</h3><div class="price">$99.99 <span style="font-size:15px;color:#bbb">/ month</span></div><ul><li><b>4 Exterior Washes / Month</b></li><li>1 Wash Every Week</li><li>Priority Booking</li><li>We Come To You</li></ul><button onclick="selectService('Monthly Exterior - $99.99 - 4 Washes')">SELECT & BOOK →</button></div>
+    <div class="card" style="border:2px solid #FFC107"><h3>⭐ Monthly Bundle — 4 DETAILS</h3><div class="price">$199.99 <span style="font-size:15px;color:#bbb">/ month</span></div><ul><li><b>4 Full Details / Month</b></li><li>Interior + Exterior Every Week</li><li>Priority Booking</li><li>We Come To You</li></ul><button onclick="selectService('Monthly Bundle - $199.99 - 4 Full Details')">SELECT & BOOK →</button></div>
   </div>
 </div>
 
-<div class="why" id="about">
-  <h2>WHY CHOOSE DC AUTO DETAILING?</h2>
-  <div class="why-grid">
-    <div class="why-item"><div>✔️</div><div><b>We Come To You</b><p>Mobile Service Across Belize</p></div></div>
-    <div class="why-item"><div>💧</div><div><b>We Supply Our Own</b><p>Water & Electricity</p></div></div>
-    <div class="why-item"><div>🛡️</div><div><b>Professional, Insured &</b><p>5-Star Rated</p></div></div>
+<div class="booking" id="book">
+  <h2>📅 Book Your Detail</h2>
+  <p>Fill this in — it sends straight to our WhatsApp</p>
+  <div class="form-grid">
+    <div><label>1. Your Name *</label><input id="name" placeholder="Your full name"></div>
+    <div><label>2. Your Phone Number *</label><input id="phone" placeholder="+501 6XX-XXXX"></div>
+    <div><label>3. Type of Wash *</label>
+      <select id="service">
+        <option>Exterior Only - $30 / $40</option>
+        <option>Bundle - Wash + Interior - $60 / $75</option>
+        <option>Monthly Exterior - $99.99 - 4 Washes</option>
+        <option>Monthly Bundle - $199.99 - 4 Full Details</option>
+      </select>
+    </div>
+    <div><label>4. Type of Car *</label>
+      <select id="vehicle">
+        <option>Sedan</option>
+        <option>SUV / Truck</option>
+        <option>Pickup</option>
+        <option>Van</option>
+        <option>Small Car</option>
+      </select>
+    </div>
+    <div><label>📅 Pick a Day *</label><input type="date" id="date"></div>
+    <div><label>📍 Where in Belmopan? *</label><input id="location" placeholder="Your address / area"></div>
+    <div class="full"><label>⏰ Pick a Time *</label><div class="time-grid">
+      <button type="button" class="time-btn" onclick="pickTime(this,'8:00 AM')">8:00 AM</button>
+      <button type="button" class="time-btn" onclick="pickTime(this,'10:00 AM')">10:00 AM</button>
+      <button type="button" class="time-btn" onclick="pickTime(this,'12:00 PM')">12:00 PM</button>
+      <button type="button" class="time-btn" onclick="pickTime(this,'2:00 PM')">2:00 PM</button>
+      <button type="button" class="time-btn" onclick="pickTime(this,'4:00 PM')">4:00 PM</button>
+      <button type="button" class="time-btn" onclick="pickTime(this,'6:00 PM')">6:00 PM</button>
+    </div></div>
+    <div class="full"><label>Notes</label><textarea id="notes" rows="2" placeholder="Car color, gate code, etc..."></textarea></div>
+  </div>
+  <button class="book-btn" onclick="bookNow()">BOOK ON WHATSAPP 💬</button>
+</div>
+
+<div class="socials" id="socials">
+  <h2>FOLLOW US</h2>
+  <div class="soc" style="margin-top:12px">
+    <a class="ig" href="https://instagram.com/devon.castillo6" target="_blank">📸 Instagram</a>
+    <a class="fb" href="https://facebook.com/devon.castillo.395" target="_blank">👍 Facebook</a>
+    <a class="tt" href="https://tiktok.com/@devon.castillo6" target="_blank">🎵 TikTok</a>
+    <a class="wa" href="https://wa.me/501XXXXXXXX" target="_blank">💬 WhatsApp</a>
   </div>
 </div>
 
 <footer id="contact">
-  Serving Belize City • Belmopan • San Pedro • & Surrounding Areas • Contact: <a href="https://wa.me/501XXXXXXXX">+501-XXX-XXXX</a> • <a href="mailto:dc.autodetailingbz@email.com">dc.autodetailingbz@email.com</a><br>
-  <span class="copy">© 2024 DC AUTO DETAILING • Licensed & Insured • All Rights Reserved</span>
+  Serving <a href="https://www.google.com/maps/search/?api=1&query=Belmopan,Belize" target="_blank">Belmopan, Belize</a> • 
+  <a href="https://wa.me/501XXXXXXXX">WhatsApp Us</a><br>
+  <span style="color:#777">© 2024 DC AUTO DETAILING • Licensed & Insured</span>
 </footer>
+
+<script>
+let currentSlide = 0;
+let selectedTime = "";
+const MY_WHATSAPP = "501XXXXXXXX";
+const slidesEl = document.getElementById('slides');
+const dotsEl = document.getElementById('dots');
+const total = 4;
+for(let i=0;i<total;i++){
+  const d=document.createElement('span');
+  d.className='dot'+(i==0?' active':'');
+  d.onclick=()=>goSlide(i);
+  dotsEl.appendChild(d);
+}
+function goSlide(n){
+  currentSlide=(n+total)%total;
+  slidesEl.style.transform=`translateX(-${currentSlide*100}%)`;
+  document.querySelectorAll('.dot').forEach((d,i)=>d.classList.toggle('active',i==currentSlide));
+}
+function moveSlide(dir){ goSlide(currentSlide+dir); }
+setInterval(()=>{ goSlide(currentSlide+1); }, 4000);
+let startX=0;
+slidesEl.addEventListener('touchstart',e=>{startX=e.touches[0].clientX});
+slidesEl.addEventListener('touchend',e=>{
+  const diff=e.changedTouches[0].clientX-startX;
+  if(diff>50) moveSlide(-1);
+  if(diff<-50) moveSlide(1);
+});
+function pickTime(btn, time){
+  document.querySelectorAll('.time-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  selectedTime = time;
+}
+function selectService(service){
+  document.getElementById('service').value = service;
+  document.getElementById('book').scrollIntoView({behavior:'smooth'});
+}
+function claimDeal(plan){
+  const msg = `Hi DC Auto Detailing! I want to CLAIM THE DEAL 🔥%0A%0APlan: ${plan}%0ACode: DC99%0A%0AI want to book in Belmopan!`;
+  window.open(`https://wa.me/${MY_WHATSAPP}?text=${msg}`, '_blank');
+}
+function bookNow(){
+  const name = document.getElementById('name').value;
+  const phone = document.getElementById('phone').value;
+  const vehicle = document.getElementById('vehicle').value;
+  const service = document.getElementById('service').value;
+  const date = document.getElementById('date').value;
+  const location = document.getElementById('location').value;
+  const notes = document.getElementById('notes').value;
+  if(!name || !date || !selectedTime || !location){ alert('Please fill Name, Date, Time and Location bro 🙏'); return; }
+  const msg = `Hi DC Auto Detailing! I want to book:%0A%0AName: ${name}%0APhone: ${phone}%0AType of Wash: ${service}%0AType of Car: ${vehicle}%0ADate: ${date}%0ATime: ${selectedTime}%0ALocation in Belmopan: ${location}%0ANotes: ${notes}`;
+  window.open(`https://wa.me/${MY_WHATSAPP}?text=${msg}`, '_blank');
+}
+const d = document.getElementById('date');
+if(d){ d.min = new Date().toISOString().split('T')[0]; }
+</script>
 
 </body>
 </html>
